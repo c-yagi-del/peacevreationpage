@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>年末大感謝祭 GMVランキング</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbf7f1;
+  --ink: #1d1a1b;
+  --sub: #5e5654;
+  --red: #c4161c;
+  --gold: #f0c05a;
+  --char: #3b3638;
+  --card: #ffffff;
+  --line: #eadfd3;
+}
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.75 "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+}
+h1, h2, h3 {
+  font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 0;
+}
+h2 { font-size: clamp(24px, 5vw, 38px); }
+.band { padding: 40px 16px; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+.lead { margin: 12px 0 0; color: var(--sub); }
+
+/* ボタン */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 340px;
+  min-height: 54px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #1d1a1b !important;
+  font-weight: 900;
+  font-size: 16px;
+  text-decoration: none;
+  border: 2px solid #1d1a1b;
+  box-shadow: 0 4px 0 #1d1a1b;
+  cursor: pointer;
+}
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #1d1a1b; }
+
+.copy-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1d1a1b;
+  background: #fff;
+  border: 1px solid #1d1a1b;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ナビゲーション */
+.nav { position: sticky; top: 0; z-index: 100; background: #1d1a1b; color: #f7f1ea; }
+.nav .in { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; max-width: 1040px; margin: 0 auto; }
+.logo { font-weight: 900; font-size: 15px; }
+.nav nav { display: flex; gap: 14px; }
+.nav nav a { color: #f7f1ea; text-decoration: none; font-size: 13px; font-weight: 700; }
+
+/* ヒーロー */
+.hero { position: relative; background: var(--red); color: #fff; }
+.hero .grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.kick { font-weight: 900; font-size: 16px; margin: 0 0 6px; color: var(--gold); }
+.hero h1 { font-size: clamp(32px, 6vw, 64px); line-height: 1.15; }
+.hero h1 span { display: block; font-size: 0.52em; margin-top: 8px; color: #fff; }
+.dates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
+.dates div { background: rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .3); border-radius: 12px; padding: 10px 12px; }
+.dates span { display: block; font-size: 12px; color: var(--gold); font-weight: 700; }
+.dates b { font-size: 15px; display: block; margin-top: 2px; }
+.cd { margin-top: 18px; font-weight: 700; font-size: 15px; }
+.cd b { font: 400 clamp(24px, 4vw, 34px) "Dela Gothic One", sans-serif; color: var(--gold); margin-left: 6px; }
+.auto {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 4px 12px;
+  align-items: center;
+  margin-top: 20px;
+  background: #fff;
+  color: #1d1a1b;
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.auto .ok {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font: 400 20px "Dela Gothic One", sans-serif;
+}
+.auto b { font-size: 16px; line-height: 1.4; }
+.auto p { margin: 0; font-size: 13px; color: #5e5654; line-height: 1.5; }
+.auto a { color: var(--red); font-weight: 900; text-decoration: underline; }
+.trophy {
+  justify-self: center;
+  background: var(--char);
+  border-radius: 22px;
+  padding: 10px;
+  border: 3px solid var(--gold);
+  width: 100%;
+  max-width: 280px;
+}
+.trophy svg { border-radius: 14px; width: 100%; height: auto; display: block; }
+
+/* 部門 */
+.cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.cat { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; }
+.cat .lb { display: inline-block; align-self: flex-start; background: var(--red); color: #fff; font: 400 17px "Dela Gothic One", sans-serif; padding: 4px 14px; border-radius: 999px; }
+.cat h3 { font-size: 19px; margin-top: 12px; }
+.cat p { margin: 8px 0 0; color: var(--sub); font-size: 14px; }
+.cat .win { margin-top: auto; padding-top: 14px; font-weight: 900; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.cat .win i { font-style: normal; color: var(--red); }
+
+/* 入賞賞品 */
+.prize { background: var(--char); color: #f7f1ea; }
+.prize .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: center; }
+.prize figure { margin: 0; justify-self: center; width: 100%; max-width: 280px; }
+.prize figure svg { width: 100%; height: auto; display: block; border-radius: 14px; border: 2px solid rgba(255,255,255,0.2); }
+.prize figcaption { font-size: 12px; color: #c4bab4; text-align: center; margin-top: 8px; }
+.pl { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+.pl li { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .15); border-radius: 14px; padding: 14px; }
+.pl li > span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #1d1a1b; font: 400 17px "Dela Gothic One", sans-serif; }
+.pl b { display: block; font-size: 17px; }
+.pl p { margin: 2px 0 0; color: #c4bab4; font-size: 14px; }
+.same { margin: 14px 0 0; font-weight: 700; color: var(--gold); font-size: 14px; }
+
+/* 対象者 */
+.tg { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.tg > div { border-radius: 18px; padding: 20px; }
+.who { background: var(--card); border: 2px solid var(--line); }
+.who b { display: block; font: 400 22px "Dela Gothic One", sans-serif; margin-top: 6px; }
+.who p, .opt p { margin: 10px 0 0; color: var(--sub); font-size: 14px; }
+.tg span.k { font-size: 13px; font-weight: 900; color: var(--red); }
+.opt { background: #fdf5e2; border: 2px solid #f0c05a; }
+.opt h3 { font-size: 19px; margin-top: 6px; }
+.opt dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0 16px; font-size: 15px; }
+.opt dt { font-weight: 900; }
+.opt dd { margin: 0; }
+
+/* 結果発表 */
+.res { background: var(--red); color: #fff; }
+.res .lead { color: #ffe3e1; }
+.rg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.rc { background: #fff; color: #1d1a1b; border-radius: 18px; padding: 18px; border: 3px solid var(--gold); }
+.rc h3 { font-size: 19px; color: var(--red); }
+.rc ol { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.rc li { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: #f6f0ea; }
+.rc li.r1 { background: #fdf0cf; }
+.rc .n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font: 400 16px "Dela Gothic One", sans-serif; background: #1d1a1b; color: #fff; }
+.rc li.r1 .n { background: var(--gold); color: #1d1a1b; }
+.rc .tbd { color: #8a807b; font-weight: 700; font-size: 14px; }
+
+/* 注意事項 */
+.nl { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; max-width: 820px; }
+.nl li { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 44px; position: relative; font-size: 14px; }
+.nl li::before { content: "!"; position: absolute; left: 14px; top: 15px; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 900; font-size: 12px; display: grid; place-items: center; }
+
+footer { background: #1d1a1b; color: #c4bab4; padding: 24px 16px; font-size: 13px; }
+footer .in { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; max-width: 1040px; margin: 0 auto; }
+
+/* スマホ・タブレット対応（820px以下で確実に縦並び） */
+@media (max-width: 820px) {
+  .nav nav { display: none; }
+  .hero .grid { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+  .trophy { max-width: 240px; margin: 0 auto; }
+  .dates { grid-template-columns: 1fr; text-align: left; }
+  .auto { text-align: left; }
+  .cats, .prize .grid, .tg, .rg { grid-template-columns: 1fr; }
+  .prize figure { max-width: 240px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="in">
+    <span class="logo">Peace Creation</span>
+    <nav>
+      <a href="#about">イベント概要</a>
+      <a href="#prize">入賞賞品</a>
+      <a href="#target">対象者</a>
+      <a href="#result">結果発表</a>
+      <a href="#notes">注意事項</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero band">
+  <div class="wrap grid">
+    <div>
+      <p class="kick">TikTok Shop</p>
+      <h1>年末大感謝祭<span>Peace Creation GMVランキング</span></h1>
+      <div class="dates">
+        <div><span>動画・TAP部門</span><b>12/1(火)〜12/24(木)</b></div>
+        <div><span>LIVE部門</span><b>12/17(木)〜12/24(木)</b></div>
+        <div><span>結果発表</span><b>12/28(月)予定</b></div>
+      </div>
+      <div class="auto">
+        <span class="ok">✓</span>
+        <b>CAP登録クリエイターは自動エントリー！<br>申し込みは不要です</b>
+        <p>参加を希望しない方のみ、<a href="#target" onclick="jumpTo('target'); return false;">不参加申請フォーム</a>から12/24(木) 23:59までに申請してください。</p>
+      </div>
+      <div class="cd">イベント終了 <b>12/24(木) 23:59</b></div>
+    </div>
+    <div class="trophy">
+      <!-- ▼ 外部通信不要のSVGトロフィー（100%表示されます） -->
+      <svg viewBox="0 0 360 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="入賞トロフィーのイメージ">
+        <defs>
+          <linearGradient id="crystalMain1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8e8a8c"/>
+            <stop offset="50%" stop-color="#5a5557"/>
+            <stop offset="100%" stop-color="#3e393b"/>
+          </linearGradient>
+          <linearGradient id="crystalEdge1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#b5b0b2"/>
+            <stop offset="100%" stop-color="#484345"/>
+          </linearGradient>
+          <linearGradient id="baseFront1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#767173"/>
+            <stop offset="100%" stop-color="#443f41"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="520" fill="#322d2f"/>
+        <!-- クリスタル外周ファセット -->
+        <polygon points="130,24 230,24 265,68 180,24" fill="#9c9799"/>
+        <polygon points="130,24 180,24 95,68" fill="#6b6668"/>
+        <polygon points="265,68 302,185 265,185" fill="#a8a3a5"/>
+        <polygon points="95,68 58,185 95,185" fill="#4f4a4c"/>
+        <polygon points="302,185 265,295 265,185" fill="#7d787a"/>
+        <polygon points="58,185 95,295 95,185" fill="#8c8789"/>
+        <polygon points="265,295 220,342 180,342" fill="#524d4f"/>
+        <polygon points="95,295 140,342 180,342" fill="#6e696b"/>
+        <!-- メイン正面パネル -->
+        <polygon points="180,24 265,68 265,295 180,342 95,295 95,68" fill="url(#crystalMain1)" stroke="#b8b3b5" stroke-width="1"/>
+        <!-- 台座（ベース） -->
+        <polygon points="82,342 278,342 292,418 68,418" fill="#5c5759" stroke="#9e999b" stroke-width="1"/>
+        <polygon points="96,342 264,342 264,418 96,418" fill="url(#baseFront1)" stroke="#b8b3b5" stroke-width="1"/>
+        <polygon points="68,418 292,418 302,452 58,452" fill="#4a4547" stroke="#8a8587" stroke-width="1"/>
+        <polygon points="96,418 264,418 264,452 96,452" fill="#666163" stroke="#a8a3a5" stroke-width="1"/>
+        <!-- 刻印テキスト -->
+        <text x="180" y="132" text-anchor="middle" fill="#f4f1f2" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="44" letter-spacing="-1">peace.</text>
+        <text x="196" y="156" text-anchor="middle" fill="#e8e4e6" font-family="sans-serif" font-style="italic" font-weight="bold" font-size="20" letter-spacing="1">creation</text>
+        <!-- 星3つ -->
+        <text x="180" y="196" text-anchor="middle" fill="#f4f1f2" font-size="18" letter-spacing="6">★ ★ ★</text>
+        <!-- 記念テキスト -->
+        <text x="180" y="230" text-anchor="middle" fill="#f4f1f2" font-family="sans-serif" font-weight="bold" font-size="17" letter-spacing="1">2026.06</text>
+        <text x="180" y="258" text-anchor="middle" fill="#f4f1f2" font-family="sans-serif" font-weight="bold" font-size="14">TikTok Shop 1周年</text>
+        <text x="180" y="278" text-anchor="middle" fill="#f4f1f2" font-family="sans-serif" font-weight="bold" font-size="14">LIVE ランキング入賞記念</text>
+        <!-- 台座刻印 -->
+        <text x="180" y="382" text-anchor="middle" fill="#f4f1f2" font-family="Georgia, serif" font-weight="bold" font-size="18" letter-spacing="1">YOUR NAME</text>
+        <text x="180" y="404" text-anchor="middle" fill="#e0dcde" font-family="sans-serif" font-size="14">@user ID</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>イベント概要</h2>
+    <p class="lead">3つの部門ごとに、期間中のGMVが高かった上位3名へトロフィーを贈呈します。入賞者は全部門、このページと公式LINEで発表します。</p>
+    <div class="cats">
+      <div class="cat"><span class="lb">LIVE部門</span><h3>LIVE配信のGMV</h3><p>12月17日〜24日のLIVE配信で獲得したGMVで順位を決めます。</p><div class="win"><i>★★★</i>上位3名にトロフィー</div></div>
+      <div class="cat"><span class="lb">動画部門</span><h3>投稿動画のGMV</h3><p>12月1日〜24日に投稿した動画で獲得したGMVで順位を決めます。</p><div class="win"><i>★★★</i>上位3名にトロフィー</div></div>
+      <div class="cat"><span class="lb">TAP部門</span><h3>弊社TAPリンクのGMV</h3><p>12月1日〜24日に、弊社のTAPリンク経由で獲得したGMVで順位を決めます。</p><div class="win"><i>★★★</i>上位3名にトロフィー</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band prize" id="prize">
+  <div class="wrap grid">
+    <figure>
+      <!-- ▼ 外部通信不要のSVGトロフィー（100%表示されます） -->
+      <svg viewBox="0 0 360 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="入賞トロフィーのイメージ">
+        <defs>
+          <linearGradient id="crystalMain2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8e8a8c"/>
+            <stop offset="50%" stop-color="#5a5557"/>
+            <stop offset="100%" stop-color="#3e393b"/>
+          </linearGradient>
+          <linearGradient id="baseFront2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#767173"/>
+            <stop offset="100%" stop-color="#443f41"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="520" fill="#322d2f"/>
+        <polygon points="130,24 230,24 265,68 180,24" fill="#9c9799"/>
+        <polygon points="130,24 180,24 95,68" fill="#6b6668"/>
+        <polygon points="265,68 302,185 265,185" fill="#a8a3a5"/>
+        <polygon points="95,68 58,185 95,185" fill="#4f4a4c"/>
+        <polygon points="302,185 265,295 265,185" fill="#7d787a"/>
+        <polygon points="58,185 95,295 95,185" fill="#8c8789"/>
+        <polygon points="265,295 220,342 180,342" fill="#524d4f"/>
+        <polygon points="95,295 140,342 180,342" fill="#6e696b"/>
+        <polygon points="180,24 265,68 265,295 180,342 95,295 95,68" fill="url(#crystalMain2)" stroke="#b8b3b5" stroke-width="1"/>
+        <polygon points="82,342 278,342 292,418 68,418" fill="#5c5759" stroke="#9e999b" stroke-width="1"/>
+        <polygon points="96,342 264,342 264,418 96,418" fill="url(#baseFront2)" stroke="#b8b3b5" stroke-width="1"/>
+        <polygon points="68,418 292,418 302,452 58,452" fill="#4a4547" stroke="#8a8587" stroke-width="1"/>
+        <polygon points="96,418 264,418 264,452 96,452" fill="#666163" stroke="#a8a3a5" stroke-width="1"/>
+        <text x="180" y="132" text-anchor="middle" fill="#f4f1f2" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="44" letter-spacing="-1">peace.</text>
+        <text x="196" y="156" text-anchor="middle" fill="#e8e4e6" font-family="sans-serif" font-style="italic" font-weight="bold" font-size="20" letter-spacing="1">creation</text>
+        <text x="180" y="196" text-anchor="middle" fill="#f4f1f2" font-size="18" letter-spacing="6">★ ★ ★</text>
+        <text x="180" y="230" text-anchor="middle" fill="#f4f1f2" font-family="sans-serif" font-weight="bold" font-size="17" letter-spacing="1">2026.06</text>
+        <text x="180" y="258" text-anchor="middle" fill="#f4f1f2" font-family="sans-serif" font-weight="bold" font-size="14">TikTok Shop 1周年</text>
+        <text x="180" y="278" text-anchor="middle" fill="#f4f1f2" font-family="sans-serif" font-weight="bold" font-size="14">LIVE ランキング入賞記念</text>
+        <text x="180" y="382" text-anchor="middle" fill="#f4f1f2" font-family="Georgia, serif" font-weight="bold" font-size="18" letter-spacing="1">YOUR NAME</text>
+        <text x="180" y="404" text-anchor="middle" fill="#e0dcde" font-family="sans-serif" font-size="14">@user ID</text>
+      </svg>
+      <figcaption>トロフィーイメージ</figcaption>
+    </figure>
+    <div>
+      <h2>入賞賞品</h2>
+      <ul class="pl">
+        <li><span>1</span><div><b>入賞トロフィー贈呈</b><p>お名前とユーザーIDを刻印したオリジナルトロフィーをお贈りします。</p></div></li>
+        <li><span>2</span><div><b>トラフィック支援</b><p>動画・LIVE・両方の中からお選びいただけます。</p></div></li>
+        <li><span>3</span><div><b>公式LINE＆専用LPへの掲載</b><p>入賞者として公式LINEとこのページでご紹介します。</p></div></li>
+      </ul>
+      <p class="same">※入賞賞品は全部門同じです</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="target">
+  <div class="wrap">
+    <h2>対象者</h2>
+    <div class="tg">
+      <div class="who"><span class="k">対象</span><b>Peace Creation CAP登録クリエイター</b><p><strong>エントリー不要・自動で参加</strong>になります。特に手続きはいりません。</p></div>
+      <div class="opt">
+        <span class="k">参加を希望しない方へ</span>
+        <h3>不参加の申請はこちら</h3>
+        <p>本イベントへの参加を希望されない方は、下のフォームから申請をお願いいたします。</p>
+        <dl><dt>申請期限</dt><dd>2026年12月24日(木) 23:59</dd></dl>
+        
+        <a class="btn" href="https://forms.gle/39jaXwCFmPnwmn369" target="_top" rel="noopener">不参加申請フォームを開く</a>
+        
+        <p style="font-size:12px;margin-top:14px;word-break:break-all;">
+          開かない場合はURLをコピーしてブラウザで開いてください：<br>
+          <strong>https://forms.gle/39jaXwCFmPnwmn369</strong><br>
+          <button type="button" class="copy-btn" onclick="copyUrl()">URLをコピーする</button>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band res" id="result">
+  <div class="wrap">
+    <h2>結果発表</h2>
+    <p class="lead">結果は12月28日(月)にこのページと公式LINEで公開予定です。</p>
+    <div class="rg">
+      <div class="rc"><h3>LIVE部門</h3><ol><li class="r1"><span class="n">1</span><span class="tbd">12/28 公開</span></li><li><span class="n">2</span><span class="tbd">12/28 公開</span></li><li><span class="n">3</span><span class="tbd">12/28 公開</span></li></ol></div>
+      <div class="rc"><h3>動画部門</h3><ol><li class="r1"><span class="n">1</span><span class="tbd">12/28 公開</span></li><li><span class="n">2</span><span class="tbd">12/28 公開</span></li><li><span class="n">3</span><span class="tbd">12/28 公開</span></li></ol></div>
+      <div class="rc"><h3>TAP部門</h3><ol><li class="r1"><span class="n">1</span><span class="tbd">12/28 公開</span></li><li><span class="n">2</span><span class="tbd">12/28 公開</span></li><li><span class="n">3</span><span class="tbd">12/28 公開</span></li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="notes">
+  <div class="wrap">
+    <h2>注意事項</h2>
+    <ul class="nl">
+      <li>イベント結果は<b>12月28日(月)</b>に公開予定です。</li>
+      <li>入賞賞品は<b>1月後半〜2月</b>に送付予定です。</li>
+      <li>トラフィック支援は、動画・LIVE・両方の中からお選びいただけます。</li>
+      <li>参加を希望されない方は、<b>12月24日(木) 23:59</b>までに<a href="#target" onclick="jumpTo('target'); return false;">不参加申請フォーム</a>からお申し込みください。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span>主催：株式会社ピース・クリエイション</span>
+    <span>ご不明点は公式LINEまたは担当者までお問い合わせください</span>
+  </div>
+</footer>
+
+<script>
+function jumpTo(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function copyUrl() {
+  var url = "https://forms.gle/39jaXwCFmPnwmn369";
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(function() {
+      alert("フォームのURLをコピーしました！ブラウザに貼り付けて開いてください。");
+    });
+  } else {
+    prompt("以下のURLをコピーしてください：", url);
+  }
+}
+</script>
+</body>
+</html>
